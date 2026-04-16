@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoPro Servis | Premium Avto Markaz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- CANVAS PARTICLES -->
+<canvas id="particles" class="particles-canvas"></canvas>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav id="navbar">
+  <a class="logo" href="#">
+    <span class="logo-icon"><i data-lucide="zap"></i></span>
+    AUTO<em>PRO</em>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#services" class="nav-link">Xizmatlar</a></li>
+    <li><a href="#about"    class="nav-link">Haqimizda</a></li>
+    <li><a href="#pricing"  class="nav-link">Narxlar</a></li>
+    <li><a href="#contact"  class="nav-link">Aloqa</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" title="Mavzuni o'zgartirish">
+      <span class="toggle-sun"><i data-lucide="sun"></i></span>
+      <span class="toggle-moon"><i data-lucide="moon"></i></span>
+    </button>
+    <a href="tel:+998712345678" class="nav-phone">
+      <i data-lucide="phone"></i>
+      <span>+998 71 234 56 78</span>
+    </a>
+    <a href="#contact" class="btn-primary">
+      <i data-lucide="calendar"></i>
+      Buyurtma
+    </a>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-pill reveal">
+        <i data-lucide="shield-check"></i>
+        <span>Toshkentning #1 Avto Servis Markazi</span>
+      </div>
+
+      <h1 class="hero-title reveal delay-1">
+        <span class="title-line">PREMIUM</span>
+        <span class="title-line red-gradient">AVTO SERVIS</span>
+        <span class="title-line thin">MARKAZI</span>
+      </h1>
+
+      <p class="hero-desc reveal delay-2">
+        Zamonaviy diagnostika tizimlari, sertifikatlangan mexaniklar va 
+        <strong>6 oylik kafolat</strong> bilan avtomobilingizni eng yaxshi 
+        holatga keltiramiz.
+      </p>
+
+      <div class="hero-actions reveal delay-3">
+        <a href="#contact" class="btn-primary large">
+          <i data-lucide="calendar-check"></i>
+          Buyurtma berish
+        </a>
+        <a href="#services" class="btn-ghost large">
+          <i data-lucide="arrow-right"></i>
+          Xizmatlar
+        </a>
+      </div>
+
+      <div class="hero-trust reveal delay-4">
+        <div class="trust-item">
+          <i data-lucide="shield-check"></i>
+          <span>6 oy kafolat</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <i data-lucide="clock"></i>
+          <span>24/7 qo'llab-quvvatlash</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <i data-lucide="star"></i>
+          <span>4.9/5 reyting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right reveal delay-2">
+      <div class="hero-card-stack">
+        <!-- Main car visual -->
+        <div class="car-visual">
+          <div class="car-glow"></div>
+          <svg viewBox="0 0 560 280" class="car-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2a2a2a"/>
+                <stop offset="100%" stop-color="#111"/>
+              </linearGradient>
+              <linearGradient id="redGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d9342b"/>
+                <stop offset="100%" stop-color="#ff6b35"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- Shadow -->
+            <ellipse cx="280" cy="268" rx="210" ry="8" fill="rgba(0,0,0,0.5)"/>
+            <!-- Body -->
+            <path d="M65 210 Q65 178 90 170 L155 145 L200 95 L360 95 L415 145 L490 170 Q515 178 515 210 Z" fill="url(#bodyGrad)" stroke="#333" stroke-width="1.5"/>
+            <!-- Roof -->
+            <path d="M205 95 L242 44 L348 44 L385 95 Z" fill="#1c1c1c" stroke="#2a2a2a" stroke-width="1"/>
+            <!-- Window left -->
+            <path d="M212 93 L248 48 L302 48 L302 93 Z" fill="#0d1e2e" opacity="0.95"/>
+            <!-- Window right -->
+            <path d="M306 48 L340 48 L378 93 L306 93 Z" fill="#0d1e2e" opacity="0.95"/>
+            <!-- Window frame -->
+            <line x1="304" y1="46" x2="304" y2="95" stroke="#333" stroke-width="2.5"/>
+            <!-- Door lines -->
+            <line x1="272" y1="94" x2="272" y2="173" stroke="#2a2a2a" stroke-width="1.5"/>
+            <line x1="355" y1="94" x2="355" y2="173" stroke="#2a2a2a" stroke-width="1.5"/>
+            <!-- Door handles -->
+            <rect x="286" y="142" width="20" height="4" rx="2" fill="#444"/>
+            <rect x="365" y="142" width="20" height="4" rx="2" fill="#444"/>
+            <!-- Left Wheel -->
+            <circle cx="140" cy="215" r="44" fill="#0e0e0e" stroke="#2a2a2a" stroke-width="2"/>
+            <circle cx="140" cy="215" r="32" fill="#080808" stroke="#3a3a3a" stroke-width="1.5"/>
+            <circle cx="140" cy="215" r="14" fill="#1a1a1a" stroke="#d9342b" stroke-width="2" filter="url(#glow)"/>
+            <!-- Spokes left -->
+            <line x1="140" y1="185" x2="140" y2="199" stroke="#333" stroke-width="2.5"/>
+            <line x1="140" y1="231" x2="140" y2="245" stroke="#333" stroke-width="2.5"/>
+            <line x1="110" y1="215" x2="124" y2="215" stroke="#333" stroke-width="2.5"/>
+            <line x1="156" y1="215" x2="170" y2="215" stroke="#333" stroke-width="2.5"/>
+            <line x1="119" y1="194" x2="129" y2="204" stroke="#333" stroke-width="2"/>
+            <line x1="151" y1="226" x2="161" y2="236" stroke="#333" stroke-width="2"/>
+            <!-- Right Wheel -->
+            <circle cx="428" cy="215" r="44" fill="#0e0e0e" stroke="#2a2a2a" stroke-width="2"/>
+            <circle cx="428" cy="215" r="32" fill="#080808" stroke="#3a3a3a" stroke-width="1.5"/>
+            <circle cx="428" cy="215" r="14" fill="#1a1a1a" stroke="#d9342b" stroke-width="2" filter="url(#glow)"/>
+            <!-- Spokes right -->
+            <line x1="428" y1="185" x2="428" y2="199" stroke="#333" stroke-width="2.5"/>
+            <line x1="428" y1="231" x2="428" y2="245" stroke="#333" stroke-width="2.5"/>
+            <line x1="398" y1="215" x2="412" y2="215" stroke="#333" stroke-width="2.5"/>
+            <line x1="444" y1="215" x2="458" y2="215" stroke="#333" stroke-width="2.5"/>
+            <!-- Headlight -->
+            <path d="M72 182 L112 173 L112 190 L72 198 Z" fill="#0d1e2e" stroke="#d9342b" stroke-width="1" filter="url(#glow)"/>
+            <path d="M80 184 L106 177 L106 188 L80 192 Z" fill="#1a3050" opacity="0.6"/>
+            <!-- Headlight beam -->
+            <path d="M72 185 L0 174 L0 196 Z" fill="url(#redGrad)" opacity="0.12"/>
+            <!-- Tail light -->
+            <rect x="480" y="168" width="28" height="22" rx="3" fill="url(#redGrad)" opacity="0.85" filter="url(#glow)"/>
+            <rect x="485" y="172" width="14" height="14" rx="2" fill="#ff6b35" opacity="0.4"/>
+            <!-- Red accent stripe -->
+            <path d="M90 170 L490 170" stroke="url(#redGrad)" stroke-width="2" opacity="0.5"/>
+            <!-- Bottom accent -->
+            <path d="M90 210 L490 210" stroke="#222" stroke-width="1"/>
+            <!-- Brand badge -->
+            <circle cx="280" cy="202" r="11" fill="url(#redGrad)" filter="url(#glow)"/>
+            <text x="280" y="207" text-anchor="middle" font-size="8" font-weight="700" fill="white" font-family="Rajdhani,sans-serif" letter-spacing="1">AP</text>
+            <!-- Grille details -->
+            <path d="M70 186 L106 177" stroke="#2a2a2a" stroke-width="1.5"/>
+            <path d="M68 191 L106 183" stroke="#2a2a2a" stroke-width="1.5"/>
+            <path d="M66 196 L105 190" stroke="#2a2a2a" stroke-width="1.5"/>
+            <!-- Hood line -->
+            <path d="M200 95 Q240 88 280 86 Q320 88 360 95" stroke="#333" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+
+        <!-- Floating stat cards -->
+        <div class="float-card card-1 reveal delay-3">
+          <i data-lucide="shield-check"></i>
+          <div>
+            <span class="fc-num">4 800+</span>
+            <span class="fc-lbl">Bajarilgan ish</span>
+          </div>
+        </div>
+        <div class="float-card card-2 reveal delay-4">
+          <i data-lucide="star"></i>
+          <div>
+            <span class="fc-num">4.9★</span>
+            <span class="fc-lbl">Mijoz reytingi</span>
+          </div>
+        </div>
+        <div class="float-card card-3 reveal delay-3">
+          <i data-lucide="award"></i>
+          <div>
+            <span class="fc-num">6 oy</span>
+            <span class="fc-lbl">Kafolat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Stats marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span><i data-lucide="wrench"></i> Dvigatel ta'miri</span>
+    <span><i data-lucide="disc"></i> Tormoz tizimi</span>
+    <span><i data-lucide="zap"></i> Elektr tizimi</span>
+    <span><i data-lucide="thermometer"></i> Konditsioner</span>
+    <span><i data-lucide="cpu"></i> Kompyuter diagnostika</span>
+    <span><i data-lucide="droplets"></i> Moy almashtirish</span>
+    <span><i data-lucide="settings"></i> Texnik ko'rik</span>
+    <span><i data-lucide="shield"></i> 6 oy kafolat</span>
+    <span><i data-lucide="wrench"></i> Dvigatel ta'miri</span>
+    <span><i data-lucide="disc"></i> Tormoz tizimi</span>
+    <span><i data-lucide="zap"></i> Elektr tizimi</span>
+    <span><i data-lucide="thermometer"></i> Konditsioner</span>
+    <span><i data-lucide="cpu"></i> Kompyuter diagnostika</span>
+    <span><i data-lucide="droplets"></i> Moy almashtirish</span>
+  </div>
+</div>
+
+<!-- ═══════════════ XIZMATLAR ═══════════════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-label">
+        <i data-lucide="settings-2"></i>
+        <span>Xizmatlar</span>
+      </div>
+      <h2 class="sec-title">PROFESSIONAL<br><em>XIZMATLAR</em></h2>
+      <p class="sec-desc">Har qanday avtomobil uchun zamonaviy uskunalar bilan sifatli xizmat</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="sc-icon">
+          <i data-lucide="wrench"></i>
+        </div>
+        <div class="sc-number">01</div>
+        <h3 class="sc-title">Dvigatel Ta'miri</h3>
+        <p class="sc-desc">To'liq diagnostika, oraliq va kapital ta'mir. Barcha marka uchun original ehtiyot qismlar bilan kafolat.</p>
+        <div class="sc-footer">
+          <span class="sc-price">150 000 <small>so'mdan</small></span>
+          <a href="#contact" class="sc-btn">
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+        <div class="sc-glow"></div>
+      </div>
+
+      <div class="service-card reveal delay-1">
+        <div class="sc-icon">
+          <i data-lucide="disc-3"></i>
+        </div>
+        <div class="sc-number">02</div>
+        <h3 class="sc-title">Tormoz Tizimi</h3>
+        <p class="sc-desc">Kolodka, disk va barabanlar almashtirish. ABS, ESP diagnostikasi va sozlanishi. Xavfsizlik kafolati.</p>
+        <div class="sc-footer">
+          <span class="sc-price">80 000 <small>so'mdan</small></span>
+          <a href="#contact" class="sc-btn">
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+        <div class="sc-glow"></div>
+      </div>
+
+      <div class="service-card reveal delay-2">
+        <div class="sc-icon">
+          <i data-lucide="zap"></i>
+        </div>
+        <div class="sc-number">03</div>
+        <h3 class="sc-title">Elektr Tizimi</h3>
+        <p class="sc-desc">Akkumulator, generator, starter, ECU ta'miri. Barcha elektr sxemalar diagnostikasi va tiklash.</p>
+        <div class="sc-footer">
+          <span class="sc-price">60 000 <small>so'mdan</small></span>
+          <a href="#contact" class="sc-btn">
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+        <div class="sc-glow"></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="sc-icon">
+          <i data-lucide="cpu"></i>
+        </div>
+        <div class="sc-number">04</div>
+        <h3 class="sc-title">Kompyuter Diagnostika</h3>
+        <p class="sc-desc">OBD2 skaneri orqali barcha ECU tizimlarni tekshirish. Xato kodlarni aniqlash va bartaraf etish.</p>
+        <div class="sc-footer">
+          <span class="sc-price">30 000 <small>so'mdan</small></span>
+          <a href="#contact" class="sc-btn">
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+        <div class="sc-glow"></div>
+      </div>
+
+      <div class="service-card reveal delay-1">
+        <div class="sc-icon">
+          <i data-lucide="droplets"></i>
+        </div>
+        <div class="sc-number">05</div>
+        <h3 class="sc-title">Moy Almashtirish</h3>
+        <p class="sc-desc">Motor moyi, yoqilg'i, havo va salon filtrlari almashtirish. Barcha viskoziteli moylar mavjud.</p>
+        <div class="sc-footer">
+          <span class="sc-price">40 000 <small>so'mdan</small></span>
+          <a href="#contact" class="sc-btn">
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+        <div class="sc-glow"></div>
+      </div>
+
+      <div class="service-card reveal delay-2">
+        <div class="sc-icon">
+          <i data-lucide="wind"></i>
+        </div>
+        <div class="sc-number">06</div>
+        <h3 class="sc-title">Konditsioner Xizmati</h3>
+        <p class="sc-desc">Freon to'ldirish, kompressor ta'miri, tizimni tozalash, dezinfeksiya va filtr almashtirish.</p>
+        <div class="sc-footer">
+          <span class="sc-price">120 000 <small>so'mdan</small></span>
+          <a href="#contact" class="sc-btn">
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+        <div class="sc-glow"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ HAQIMIZDA ═══════════════ -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <div class="sec-label">
+          <i data-lucide="info"></i>
+          <span>Haqimizda</span>
+        </div>
+        <h2 class="sec-title">12 YIL<br><em>TAJRIBA</em></h2>
+        <p class="about-text">AutoPro Servis 2012 yilda Toshkentda tashkil etilgan. O'n ikki yil davomida minglab mijozlarimizning ishonchini qozonib, shaharning eng ishonchli avto servis markaziga aylandik.</p>
+        <p class="about-text">Jamoamiz — Yevropa va Yaponiyada sertifikatlangan, 20+ yillik tajribaga ega 15 nafar mutaxassisdan iborat.</p>
+
+        <div class="about-features">
+          <div class="about-feat reveal delay-1">
+            <div class="af-icon"><i data-lucide="cpu"></i></div>
+            <div><h4>Zamonaviy uskunalar</h4><p>Yevropadagi eng yangi diagnostika tizimlari</p></div>
+          </div>
+          <div class="about-feat reveal delay-2">
+            <div class="af-icon"><i data-lucide="shield-check"></i></div>
+            <div><h4>Yozma kafolat</h4><p>Har bir ish uchun 6 oylik kafolat sertifikati</p></div>
+          </div>
+          <div class="about-feat reveal delay-3">
+            <div class="af-icon"><i data-lucide="users"></i></div>
+            <div><h4>Tajribali jamoa</h4><p>Sertifikatlangan 15 nafar mutaxassis</p></div>
+          </div>
+          <div class="about-feat reveal delay-1">
+            <div class="af-icon"><i data-lucide="badge-check"></i></div>
+            <div><h4>Original qismlar</h4><p>Faqat sertifikatlangan ehtiyot qismlar</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right reveal delay-2">
+        <div class="about-visual-wrap">
+          <div class="about-big-num">12</div>
+          <div class="about-stats-cards">
+            <div class="asc-card">
+              <i data-lucide="check-circle-2"></i>
+              <span class="asc-num">4 800+</span>
+              <span class="asc-lbl">Bajarilgan ish</span>
+            </div>
+            <div class="asc-card highlight">
+              <i data-lucide="star"></i>
+              <span class="asc-num">98%</span>
+              <span class="asc-lbl">Qoniqish darajasi</span>
+            </div>
+            <div class="asc-card">
+              <i data-lucide="car"></i>
+              <span class="asc-num">50+</span>
+              <span class="asc-lbl">Avtomobil markasi</span>
+            </div>
+            <div class="asc-card">
+              <i data-lucide="clock-4"></i>
+              <span class="asc-num">24/7</span>
+              <span class="asc-lbl">Qo'llab-quvvatlash</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ NARXLAR ═══════════════ -->
+<section class="section pricing-section" id="pricing">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-label">
+        <i data-lucide="tag"></i>
+        <span>Narxlar</span>
+      </div>
+      <h2 class="sec-title">XIZMAT<br><em>PAKETLARI</em></h2>
+      <p class="sec-desc">Shaffof narx siyosati — yashirin to'lovlar va kutilmagan xarajatlar yo'q</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="price-card reveal">
+        <div class="pc-top">
+          <div class="pc-icon"><i data-lucide="package"></i></div>
+          <div class="pc-tier">Asosiy</div>
+          <div class="pc-amount">99 <span>000</span></div>
+          <div class="pc-currency">so'mdan boshlab</div>
+        </div>
+        <ul class="pc-features">
+          <li class="on"><i data-lucide="check"></i> Moy va filtr almashtirish</li>
+          <li class="on"><i data-lucide="check"></i> Tormoz tekshiruvi</li>
+          <li class="on"><i data-lucide="check"></i> Suyuqlik nazorati</li>
+          <li><i data-lucide="x"></i> Kompyuter diagnostika</li>
+          <li><i data-lucide="x"></i> Konditsioner servis</li>
+          <li><i data-lucide="x"></i> 6 oy kafolat sertifikati</li>
+        </ul>
+        <a href="#contact" class="pc-btn outline">
+          <i data-lucide="arrow-right"></i>
+          Buyurtma berish
+        </a>
+      </div>
+
+      <div class="price-card featured reveal delay-1">
+        <div class="pc-badge">
+          <i data-lucide="flame"></i>
+          Eng mashhur
+        </div>
+        <div class="pc-top">
+          <div class="pc-icon"><i data-lucide="package-2"></i></div>
+          <div class="pc-tier">Professional</div>
+          <div class="pc-amount">249 <span>000</span></div>
+          <div class="pc-currency">so'mdan boshlab</div>
+        </div>
+        <ul class="pc-features">
+          <li class="on"><i data-lucide="check"></i> Moy va filtr almashtirish</li>
+          <li class="on"><i data-lucide="check"></i> Tormoz tizimi ta'miri</li>
+          <li class="on"><i data-lucide="check"></i> Suyuqlik nazorati</li>
+          <li class="on"><i data-lucide="check"></i> Kompyuter diagnostika</li>
+          <li class="on"><i data-lucide="check"></i> Konditsioner servis</li>
+          <li><i data-lucide="x"></i> 6 oy kafolat sertifikati</li>
+        </ul>
+        <a href="#contact" class="pc-btn primary">
+          <i data-lucide="arrow-right"></i>
+          Buyurtma berish
+        </a>
+      </div>
+
+      <div class="price-card reveal delay-2">
+        <div class="pc-top">
+          <div class="pc-icon"><i data-lucide="crown"></i></div>
+          <div class="pc-tier">Premium</div>
+          <div class="pc-amount">499 <span>000</span></div>
+          <div class="pc-currency">so'mdan boshlab</div>
+        </div>
+        <ul class="pc-features">
+          <li class="on"><i data-lucide="check"></i> To'liq texnik ko'rik</li>
+          <li class="on"><i data-lucide="check"></i> Dvigatel diagnostika + ta'mir</li>
+          <li class="on"><i data-lucide="check"></i> Barcha suyuqliklar</li>
+          <li class="on"><i data-lucide="check"></i> Kompyuter diagnostika</li>
+          <li class="on"><i data-lucide="check"></i> Konditsioner to'liq servis</li>
+          <li class="on"><i data-lucide="check"></i> 6 oy kafolat sertifikati</li>
+        </ul>
+        <a href="#contact" class="pc-btn outline">
+          <i data-lucide="arrow-right"></i>
+          Buyurtma berish
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<div class="cta-banner">
+  <div class="cta-bg-lines"></div>
+  <div class="cta-content">
+    <div class="cta-left">
+      <i data-lucide="phone-call"></i>
+      <div>
+        <p>Bepul konsultatsiya uchun hoziroq qo'ng'iroq qiling</p>
+        <strong>Tez javob kafolatlanadi</strong>
+      </div>
+    </div>
+    <a href="tel:+998712345678" class="cta-phone">
+      <i data-lucide="phone"></i>
+      +998 71 234 56 78
+    </a>
+    <a href="#contact" class="btn-primary">
+      <i data-lucide="calendar"></i>
+      Vaqt belgilash
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════ ALOQA ═══════════════ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-label">
+        <i data-lucide="message-square"></i>
+        <span>Aloqa</span>
+      </div>
+      <h2 class="sec-title">MUROJAAT<br><em>QILING</em></h2>
+      <p class="sec-desc">Formani to'ldiring — 30 daqiqa ichida siz bilan bog'lanamiz</p>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <div class="ci-item">
+          <div class="ci-icon"><i data-lucide="map-pin"></i></div>
+          <div>
+            <div class="ci-label">Manzil</div>
+            <div class="ci-value">Toshkent, Chilonzor tumani<br>Bunyodkor ko'chasi, 45-uy</div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon"><i data-lucide="phone"></i></div>
+          <div>
+            <div class="ci-label">Telefon</div>
+            <div class="ci-value">+998 71 234 56 78<br>+998 90 123 45 67</div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon"><i data-lucide="mail"></i></div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-value">info@autopro.uz</div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon"><i data-lucide="clock"></i></div>
+          <div>
+            <div class="ci-label">Ish vaqti</div>
+            <div class="ci-value">Du–Sha: 08:00 – 20:00<br>Yakshanba: 09:00 – 17:00</div>
+          </div>
+        </div>
+
+        <div class="ci-social">
+          <a href="#" class="social-btn telegram">
+            <i data-lucide="send"></i>
+            Telegram
+          </a>
+          <a href="#" class="social-btn instagram">
+            <i data-lucide="instagram"></i>
+            Instagram
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form reveal delay-2" id="contactForm" onsubmit="return handleForm(event)">
+        <div class="form-row">
+          <div class="form-field">
+            <label><i data-lucide="user"></i> Ism Familiya</label>
+            <input type="text" name="name" placeholder="Abdullayev Jasur" required />
+          </div>
+          <div class="form-field">
+            <label><i data-lucide="phone"></i> Telefon</label>
+            <input type="tel" name="phone" placeholder="+998 90 000 00 00" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label><i data-lucide="car"></i> Avtomobil modeli</label>
+          <input type="text" name="car" placeholder="Chevrolet Nexia 3, 2020" />
+        </div>
+        <div class="form-field">
+          <label><i data-lucide="settings-2"></i> Xizmat turi</label>
+          <select name="service">
+            <option value="">Xizmatni tanlang...</option>
+            <option>Dvigatel ta'miri</option>
+            <option>Tormoz tizimi</option>
+            <option>Elektr tizimi</option>
+            <option>Kompyuter diagnostika</option>
+            <option>Moy almashtirish</option>
+            <option>Konditsioner xizmati</option>
+            <option>Asosiy paket — 99 000 so'm</option>
+            <option>Professional paket — 249 000 so'm</option>
+            <option>Premium paket — 499 000 so'm</option>
+            <option>Boshqa</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label><i data-lucide="message-square"></i> Izoh</label>
+          <textarea name="message" placeholder="Muammo haqida qisqacha yozing..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary full">
+          <i data-lucide="send"></i>
+          Yuborish — Tez javob kafolatlanadi
+        </button>
+        <div class="form-success" id="formOk">
+          <i data-lucide="check-circle-2"></i>
+          Murojaatingiz qabul qilindi! 30 daqiqa ichida bog'lanamiz.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="#">
+            <span class="logo-icon"><i data-lucide="zap"></i></span>
+            AUTO<em>PRO</em>
+          </a>
+          <p>Toshkentdagi professional avto servis markazi. 12 yildan ortiq tajriba, zamonaviy uskunalar va ishonchli kafolat.</p>
+          <div class="footer-socials">
+            <a href="#"><i data-lucide="send"></i></a>
+            <a href="#"><i data-lucide="instagram"></i></a>
+            <a href="#"><i data-lucide="youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4><i data-lucide="settings-2"></i> Xizmatlar</h4>
+          <ul>
+            <li><a href="#services">Dvigatel ta'miri</a></li>
+            <li><a href="#services">Tormoz tizimi</a></li>
+            <li><a href="#services">Elektr tizimi</a></li>
+            <li><a href="#services">Diagnostika</a></li>
+            <li><a href="#services">Konditsioner</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><i data-lucide="tag"></i> Narxlar</h4>
+          <ul>
+            <li><a href="#pricing">Asosiy paket</a></li>
+            <li><a href="#pricing">Professional paket</a></li>
+            <li><a href="#pricing">Premium paket</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4><i data-lucide="map-pin"></i> Aloqa</h4>
+          <ul>
+            <li><a href="tel:+998712345678"><i data-lucide="phone"></i> +998 71 234 56 78</a></li>
+            <li><a href="mailto:info@autopro.uz"><i data-lucide="mail"></i> info@autopro.uz</a></li>
+            <li><a href="#"><i data-lucide="send"></i> Telegram</a></li>
+            <li><a href="#"><i data-lucide="instagram"></i> Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2025 AutoPro Servis · Barcha huquqlar himoyalangan</p>
+      <p>Toshkent, O'zbekiston 🇺🇿</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
